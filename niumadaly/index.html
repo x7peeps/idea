@@ -1,61 +1,156 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#202a22"><meta name="description" content="按星期查品牌活动，查看官方依据和待核优惠。">
-  <title>打工人日历</title>
-  <style>
-    :root{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#17231b;background:#f6f6ee;line-height:1.55;scroll-behavior:smooth;color-scheme:light}
-    *{box-sizing:border-box} body{margin:0} main,footer,.hero-inner{max-width:1080px;margin:auto;padding:0 clamp(18px,5vw,66px)}
-    .hero{background:#202a22;color:#f8faec;padding:clamp(30px,6vw,70px) 0 26px;border-bottom:5px solid #b6e480}.hero h1{margin:.15em 0 .08em;font-weight:750;font-size:clamp(2.3rem,7vw,4.8rem);line-height:1.15;letter-spacing:-.06em}.hero p{margin:10px 0 0;color:#e4e9db}.today{font-size:.93rem;color:#c8ee98;font-weight:650}.intro{max-width:42em}
-    nav{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 12px}nav a,button{border:1px solid #8a9688;background:#fff;border-radius:8px;color:#23352a;text-decoration:none;padding:8px 14px;min-height:44px;display:inline-flex;align-items:center;font:inherit;font-weight:600;cursor:pointer}nav a[aria-current]{background:#d2edae;border-color:#446c39}a{color:#285938;text-underline-offset:.2em}button:hover,nav a:hover{background:#e4efd6}:focus-visible{outline:3px solid #397437;outline-offset:3px}#stats{color:#445245;margin:.2em 0 1.25em;font-size:.97rem}.day{scroll-margin-top:14px;background:white;border:1px solid #d6dbce;border-radius:16px;margin:0 0 18px;padding:clamp(14px,3vw,30px)}.heading{display:flex;align-items:baseline;gap:12px;border-bottom:1px solid #d6dbce;padding-bottom:12px}.heading h2{font-size:clamp(1.5rem,4vw,2.2rem);line-height:1.15;margin:0;letter-spacing:-.03em}.heading span{font-size:.9rem;color:#4d5e4d}.day ul{padding:0;margin:0;list-style:none}.day li{border-bottom:1px solid #e2e5db;padding:16px 0;display:grid;grid-template-columns:minmax(6em,22%) 1fr;gap:8px 16px}.day li:last-child{border:0;padding-bottom:2px}.brand{font-size:1.1rem;font-weight:700}.offer{font-weight:650}.note{color:#435143;margin:.25em 0;font-size:.95rem}.tag{display:inline-block;font-weight:650;font-size:.81rem;padding:2px 7px;border-radius:4px;background:#f3eddf;color:#6b4c1e}.tag.ok{background:#dcefd1;color:#28502c}.evidence{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;font-size:.88rem;color:#52604e}.closing{margin:22px 0;color:#475347}footer{border-top:1px solid #ced5c7;padding-top:20px;padding-bottom:38px}footer p{margin:0 0 .8em}.actions{display:flex;flex-wrap:wrap;gap:10px}.msg{min-height:1.6em;color:#3a5838;font-size:.94rem;margin:.6em 0}textarea{width:100%;height:7em}.problem{padding:28px 0}.problem p{margin:0 0 12px}[hidden]{display:none!important}
-    @media(max-width:520px){.day li{grid-template-columns:1fr;gap:2px}.hero{padding-top:30px}nav{gap:6px}nav a{padding:8px 11px}.heading{padding-bottom:9px}}@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#141821">
+<meta name="description" content="打工人日历：一周优惠的活动页与官方入口，附核实状态。">
+<title>打工人日历</title>
+<style>
+:root{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color-scheme:dark;--bg:#0f131b;--card:#181e29;--line:#2a3242;--fg:#eef2f8;--muted:#9ba6b8;--ok:#5ad19a;--warn:#f0b45c;--info:#69a8ff;--accent:#c8ff5a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);line-height:1.55;font-size:15px}a{color:var(--info);text-underline-offset:.18em}button{font:inherit}
+.wrap{max-width:920px;margin:0 auto;padding:0 clamp(14px,4vw,28px)}
+header{padding:26px 0 18px;border-bottom:1px solid var(--line)}h1{margin:0;font-size:clamp(1.7rem,5vw,2.5rem);letter-spacing:-.02em}.sub{color:var(--muted);margin:6px 0 0;font-size:.9rem}
+.today{color:var(--accent);font-size:.82rem;font-weight:700;letter-spacing:.03em}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 8px}.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:.85rem}.stat b{color:var(--accent);font-size:1.15rem;margin-right:3px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 4px}.tabs a{color:var(--fg);text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-size:.86rem}.tabs a[aria-current=date]{border-color:var(--accent);color:var(--accent)}
+.legend{color:var(--muted);font-size:.8rem;margin:8px 0 22px;line-height:1.9}.pill{display:inline-block;padding:1px 7px;border-radius:5px;font-size:.76rem;font-weight:700;margin-right:4px}.p-ok{background:rgba(90,209,154,.16);color:var(--ok)}.p-warn{background:rgba(240,180,92,.16);color:var(--warn)}
+section.day{margin:0 0 26px;scroll-margin-top:12px}section.day h2{font-size:1.2rem;margin:0 0 10px;padding-bottom:8px;border-bottom:1px solid var(--line)}section.day h2 small{color:var(--muted);font-weight:400;font-size:.8rem;margin-left:8px}
+ul{list-style:none;padding:0;margin:0}li.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 15px;margin:0 0 9px}
+.card-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}.brand{font-weight:750;font-size:1.02rem}.offer{color:var(--accent);font-weight:650;font-size:.95rem}
+.meta{color:var(--muted);font-size:.8rem;margin-top:3px}.note{color:#c4ccd9;font-size:.87rem;margin:8px 0 0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.btn{display:inline-flex;align-items:center;gap:5px;text-decoration:none;border-radius:8px;padding:7px 12px;font-size:.83rem;font-weight:700;border:1px solid var(--line);background:#222b39;color:var(--fg)}.btn:hover{filter:brightness(1.15)}.btn.primary{background:var(--ok);color:#08221a;border-color:var(--ok)}.btn.ghost{background:transparent;color:var(--muted)}
+.newday{margin:6px 0 26px}.newday h2{font-size:1.15rem}.empty{color:var(--muted);font-size:.9rem;padding:6px 0}
+.daily{margin:26px 0;border:1px dashed var(--line);border-radius:14px;padding:16px}.daily h2{font-size:1.05rem;margin:0 0 10px}
+.problem{background:#2a1c1c;border:1px solid #5a3030;border-radius:12px;padding:16px;margin:18px 0}
+footer{border-top:1px solid var(--line);margin-top:30px;padding:18px 0 44px;color:var(--muted);font-size:.84rem}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}#msg{min-height:1.3em;color:var(--ok)}
+textarea{width:100%;min-height:120px;margin-top:8px;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:10px}
+@media(max-width:520px){.card-top{gap:4px}.offer{font-size:.9rem}}
+</style>
 </head>
 <body>
-  <header class="hero"><div class="hero-inner"><div class="today" id="today"></div><h1>打工人日历</h1><p class="intro">查一周的餐饮和外卖活动。标有「官方已核」的条目可以点开品牌规则。</p></div></header>
-  <main><nav id="week" aria-label="按星期查看"></nav><p id="stats" role="status">正在加载日历…</p><div id="days"></div><p id="closing" class="closing"></p><div class="problem" hidden id="problem"><p>这次没能读到日历数据。</p><button type="button" id="retry">重新加载</button></div></main>
-  <footer><p id="credit"></p><div class="actions"><button type="button" id="copyData" disabled>复制活动数据</button><button type="button" id="copyLink">复制页面链接</button></div><div id="msg" class="msg" role="status"></div><textarea id="manual" aria-label="手动复制的内容" readonly hidden></textarea></footer>
-  <script>
-    const byId = id => document.getElementById(id);
-    const names = ['周日','周一','周二','周三','周四','周五','周六'];
-    const now = new Date();
-    const dayNow = new Intl.DateTimeFormat('zh-CN',{weekday:'short',timeZone:'Asia/Shanghai'}).format(now);
-    const fullDate = new Intl.DateTimeFormat('zh-CN',{month:'long',day:'numeric',weekday:'long',timeZone:'Asia/Shanghai'}).format(now);
-    byId('today').textContent = '北京时间 · '+fullDate;
-    let currentData;
-    function el(tag,text,cls){const node=document.createElement(tag);if(text) node.textContent=text;if(cls) node.className=cls;return node;}
-    function safeURL(value){try{const url=new URL(value);return url.protocol==='https:'?url.href:'';}catch{return '';}}
-    function link(text,url){const a=el('a',text);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a;}
-    function official(row){return row.verified===true && Boolean(safeURL(row.sourceUrl));}
-    function rowItem(row){
-      const li=el('li'), main=el('div'), meta=el('div',null,'evidence');
-      meta.append(el('span',official(row)?'官方已核':'视频提及 · 待核',official(row)?'tag ok':'tag'));
-      if(safeURL(row.sourceUrl)) meta.append(link(row.sourceLabel||'查看来源',safeURL(row.sourceUrl)));
-      if(row.checkedAt) meta.append(el('span','核对 '+row.checkedAt));
-      main.append(el('div',row.offer,'offer'),el('p',row.note,'note'),meta);
-      li.append(el('div',row.name,'brand'),main);return li;
-    }
-    function render(data){
-      const days=data.weekdayPlatforms;if(!Array.isArray(days)||!days.length||days.some(d=>!Array.isArray(d.platforms)))throw new Error('数据格式错误');
-      const rows=days.flatMap(d=>d.platforms), count=rows.filter(official).length;
-      const nav=byId('week'), list=byId('days');nav.replaceChildren();list.replaceChildren();
-      for(const day of days){
-        const number=names.indexOf(day.day), id='day-'+number;
-        const a=el('a',day.day);a.href='#'+id;if(day.day===dayNow)a.setAttribute('aria-current','date');nav.append(a);
-        const section=el('section',null,'day'),heading=el('div',null,'heading');section.id=id;
-        heading.append(el('h2',day.day),el('span',day.day===dayNow?'今天 · '+day.platforms.length+' 条':(day.platforms.length?day.platforms.length+' 条活动':'视频片尾')));section.append(heading);
-        if(day.platforms.length){const ul=el('ul');for(const row of day.platforms)ul.append(rowItem(row));section.append(ul);}
-        else section.append(el('p',day.day==='周六'?data.closingNote:'暂无收录活动。'));
-        list.append(section);
-      }
-      byId('stats').textContent='收录 '+rows.length+' 条活动 · 官方已核 '+count+' 条 · 待核 '+(rows.length-count)+' 条';
-      const credit=byId('credit');credit.textContent='视频来源 · '+data.creator+'　';if(safeURL(data.sourceVideo))credit.append(link('查看原片',safeURL(data.sourceVideo)));
-      byId('copyData').disabled=false;currentData=data;
-    }
-    async function load(){byId('problem').hidden=true;try{const res=await fetch('./data.json',{cache:'no-cache'});if(!res.ok)throw new Error('HTTP '+res.status);render(await res.json());}catch{byId('stats').textContent='数据暂时不可用';byId('problem').hidden=false;}}
-    async function copy(value,success){const manual=byId('manual');manual.hidden=true;try{await navigator.clipboard.writeText(value);byId('msg').textContent=success;}catch{manual.value=value;manual.hidden=false;manual.focus();manual.select();byId('msg').textContent='可手动复制下方已选中的内容。';}}
-    byId('retry').addEventListener('click',load);byId('copyData').addEventListener('click',()=>copy(JSON.stringify(currentData,null,2),'活动数据已复制。'));byId('copyLink').addEventListener('click',()=>copy(location.origin+location.pathname,'页面链接已复制。'));load();
-  </script>
+<div class="wrap">
+<header>
+  <div class="today" id="today"></div>
+  <h1>打工人日历</h1>
+  <p class="sub">按星期整理视频提到的优惠，附核实状态与官方入口。点“官方活动页”可看活动详情；标记“需 App 内领”的，券在各品牌官方 App/小程序里。</p>
+</header>
+
+<div class="stats" id="stats"><div class="stat">加载中…</div></div>
+<nav class="tabs" id="tabs" aria-label="按星期跳转"></nav>
+<p class="legend">
+  <span class="pill p-ok">官方已核</span>有官方公开活动页　
+  <span class="pill p-warn">待核</span>仅视频提及，网页无直接领券入口
+</p>
+
+<main id="days"></main>
+
+<div class="daily" id="daily" hidden>
+  <h2>日常可用（长期机制）</h2>
+  <div id="dailyList"></div>
+</div>
+
+<div class="problem" id="problem" hidden>
+  <p>没能读到日历数据。</p>
+  <button class="btn" id="retry" type="button">重新加载</button>
+</div>
+
+<footer>
+  <p id="credit"></p>
+  <div class="acts">
+    <button class="btn" id="copyData" type="button" disabled>复制活动数据</button>
+    <button class="btn ghost" id="copyLink" type="button">复制页面链接</button>
+  </div>
+  <p id="msg" role="status"></p>
+  <textarea id="manual" aria-label="手动复制内容" readonly hidden></textarea>
+</footer>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const WD = ['周日','周一','周二','周三','周四','周五','周六'];
+const now = new Date();
+$('today').textContent = '北京时间 · ' + new Intl.DateTimeFormat('zh-CN',{month:'long',day:'numeric',weekday:'long',timeZone:'Asia/Shanghai'}).format(now);
+const todayName = new Intl.DateTimeFormat('zh-CN',{weekday:'short',timeZone:'Asia/Shanghai'}).format(now);
+let DATA = null;
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function safeUrl(u){try{const x=new URL(u);return x.protocol==='https:'||x.protocol==='http:'?x.href:'';}catch{return '';}}
+
+function badge(row){
+  if(row.verified===true) return '<span class="pill p-ok">官方已核</span>';
+  return '<span class="pill p-warn">待核</span>';
+}
+function linkButton(row){
+  const a = row.action && safeUrl(row.action.url);
+  if(!a) return '';
+  const direct = row.linkKind==='activity-page';
+  const label = row.action.label || (direct?'官方活动页':'官方入口');
+  const suffix = direct?'':' · 需App内领';
+  return `<a class="btn ${direct?'primary':''}" href="${esc(a)}" target="_blank" rel="noopener noreferrer">${esc(label+suffix)} ↗</a>`;
+}
+function cardHTML(row){
+  const meta=[];
+  if(row.timing) meta.push(esc(row.timing));
+  if(row.region) meta.push(esc(row.region));
+  if(row.eligibility) meta.push(esc(row.eligibility));
+  if(row.checkedAt) meta.push('核于 '+esc(row.checkedAt));
+  const link=linkButton(row);
+  let evidence='';
+  if(row.sourceUrl && safeUrl(row.sourceUrl)){
+    evidence=`<a class="btn ghost" href="${esc(safeUrl(row.sourceUrl))}" target="_blank" rel="noopener noreferrer">依据来源 ↗</a>`;
+  }
+  const note = row.note ? `<p class="note">${esc(row.note)}</p>` : '';
+  const noEntry = !link ? '<span class="btn ghost" aria-disabled="true">暂无公开活动入口</span>' : '';
+  return `<li class="card">
+    <div class="card-top"><span class="brand">${badge(row)} ${esc(row.name)}</span><span class="offer">${esc(row.offer)}</span></div>
+    ${meta.length?`<div class="meta">${meta.join(' · ')}</div>`:''}
+    ${note}
+    <div class="row">${link}${noEntry}${evidence}</div>
+  </li>`;
+}
+function render(data){
+  DATA=data;
+  const days=Array.isArray(data.weekdayPlatforms)?data.weekdayPlatforms:[];
+  const all=days.flatMap(d=>d.platforms||[]);
+  const daily=Array.isArray(data.alwaysAvailable)?data.alwaysAvailable:[];
+  const ok=[...all,...daily].filter(r=>r.verified===true && r.linkKind==='activity-page').length;
+  const entries=[...all,...daily].filter(r=>r.action&&safeUrl(r.action.url)).length;
+  $('stats').innerHTML=`<div class="stat"><b>${all.length}</b>条视频活动</div><div class="stat"><b>${ok}</b>条有官方活动页</div><div class="stat"><b>${entries}</b>条有官方入口</div><div class="stat"><b>${daily.length}</b>条日常补充</div>`;
+
+  const tabs=$('tabs');tabs.replaceChildren();
+  days.forEach(d=>{const n=WD.indexOf(d.day);if(n<0)return;const a=document.createElement('a');a.href='#day-'+n;a.textContent=d.day;if(d.day===todayName)a.setAttribute('aria-current','date');tabs.appendChild(a);});
+
+  const host=$('days');host.replaceChildren();
+  days.forEach(d=>{
+    const n=WD.indexOf(d.day),sec=document.createElement('section');sec.className='day';sec.id='day-'+n;
+    const cnt=(d.platforms||[]).length;
+    sec.innerHTML=`<h2>${esc(d.day)}<small>${d.day===todayName?'今天 · ':''}${cnt} 条</small></h2>`;
+    if(cnt){const ul=document.createElement('ul');ul.innerHTML=(d.platforms||[]).map(cardHTML).join('');sec.appendChild(ul);}
+    else{const p=document.createElement('p');p.className='empty';p.textContent=d.day==='周六'?(data.closingNote||'视频片尾，无优惠。'):'暂无收录活动。';sec.appendChild(p);}
+    host.appendChild(sec);
+  });
+
+  if(daily.length){$('daily').hidden=false;$('dailyList').innerHTML='<ul>'+daily.map(cardHTML).join('')+'</ul>';}
+  const credit=$('credit');credit.textContent='原视频 · '+esc(data.creator||'')+'　';
+  if(safeUrl(data.sourceVideo)){const a=document.createElement('a');a.href=safeUrl(data.sourceVideo);a.target='_blank';a.rel='noopener noreferrer';a.textContent='查看原片 ↗';credit.appendChild(a);}
+  $('copyData').disabled=false;
+}
+async function load(){
+  $('problem').hidden=true;
+  try{const r=await fetch('./data.json',{cache:'no-cache'});if(!r.ok)throw new Error('HTTP '+r.status);render(await r.json());}
+  catch(e){$('stats').innerHTML='<div class="stat">数据暂时不可用</div>';$('problem').hidden=false;}
+}
+async function copy(text,ok){
+  const m=$('manual');m.hidden=true;
+  try{await navigator.clipboard.writeText(text);$('msg').textContent=ok;}
+  catch{m.value=text;m.hidden=false;m.focus();m.select();$('msg').textContent='自动复制被拦截，已选中下方内容，请手动复制。';}
+}
+$('retry').addEventListener('click',load);
+$('copyData').addEventListener('click',()=>copy(JSON.stringify(DATA,null,2),'活动数据已复制。'));
+$('copyLink').addEventListener('click',()=>copy(location.href,'页面链接已复制。'));
+load();
+</script>
 </body>
 </html>
