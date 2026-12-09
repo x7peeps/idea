@@ -1,0 +1,75 @@
+name: 绑定打工人日历的正式域名
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '13,43 * * * *'
+
+permissions:
+  contents: write
+  pages: write
+  actions: write
+
+concurrency:
+  group: idea-pages-domain
+  cancel-in-progress: false
+
+jobs:
+  bind:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      DOMAIN: idea.x7peeps.com
+      EVENT: ${{ github.event_name }}
+    steps:
+      - name: 检查 DNS，绑定 Pages 并验收 HTTPS
+        shell: bash
+        run: |
+          set -euo pipefail
+          disable_check() {
+            gh api -X PUT "repos/$REPO/actions/workflows/bind-idea.yml/disable" --silent
+          }
+          if [[ "$EVENT" == schedule && "$(date -u +%F)" > 2026-12-16 ]]; then
+            echo '自动检查窗口已结束。仍可从 Actions 重新启用并手动运行。' >> "$GITHUB_STEP_SUMMARY"
+            disable_check
+            exit 0
+          fi
+
+          dns=$(curl -fsS -m 15 --retry 1 "https://dns.google/resolve?name=$DOMAIN&type=CNAME")
+          jq -e '.Status == 0 or .Status == 3' <<< "$dns" >/dev/null
+          if ! jq -e --arg host "$DOMAIN" 'any(.Answer[]?; .type == 5 and (.name | ascii_downcase | rtrimstr(".")) == $host and (.data | ascii_downcase | rtrimstr(".")) == "x7peeps.github.io")' <<< "$dns" >/dev/null; then
+            echo '等待 CNAME：idea.x7peeps.com → x7peeps.github.io。公网预览仍可访问。' | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          api="repos/$REPO/pages"
+          bound=$(gh api "$api" --jq '.cname // ""')
+          if [[ -n "$bound" && "$bound" != "$DOMAIN" ]]; then
+            echo 'Pages 已绑定其他域名，保留现有绑定。' >&2
+            exit 1
+          fi
+          file=$(gh api "repos/$REPO/contents?ref=main" --jq '.[] | select(.name == "CNAME") | .name')
+          if [[ -n "$file" ]]; then
+            existing=$(gh api "repos/$REPO/contents/CNAME?ref=main" --jq .content | base64 --decode)
+            [[ "$existing" == "$DOMAIN" ]]
+          else
+            gh api -X PUT "repos/$REPO/contents/CNAME" -f branch=main -f message='绑定打工人日历正式域名' \
+              -f content="$(printf '%s\n' "$DOMAIN" | base64 -w0)" --silent
+          fi
+          if [[ "$bound" != "$DOMAIN" ]]; then
+            gh api -X PUT "$api" -f cname="$DOMAIN" --silent
+          fi
+          for asset in index.html data.json; do
+            path="niumadaly/$asset"
+            expected=$(gh api "repos/$REPO/contents/$path?ref=main" --jq .sha)
+            url="https://$DOMAIN/$path"
+            if [[ "$asset" == index.html ]]; then url="https://$DOMAIN/niumadaly/"; fi
+            if ! served=$(curl -fsS -m 15 "$url" | git hash-object --stdin) || [[ "$served" != "$expected" ]]; then
+              echo '域名已绑定，等待证书和公网文件就绪。' | tee -a "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+          done
+          gh api -X PUT "$api" -F https_enforced=true --silent
+          echo "正式地址已通过 HTTPS 文件校验：https://$DOMAIN/niumadaly/" | tee -a "$GITHUB_STEP_SUMMARY"
+          disable_check
