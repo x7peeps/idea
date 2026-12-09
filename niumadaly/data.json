@@ -1,0 +1,59 @@
+{
+  "sourceVideo": "https://v.douyin.com/fbEz874dKZc/",
+  "videoTitle": "上班必记的5件事 #打工人的精神状态 #职场干货 #精神状态belike #职场新人 #职场那些事",
+  "creator": "谭老师和發發",
+  "checkedAt": "2026-12-09",
+  "weekdayPlatforms": [
+    {
+      "day": "周一",
+      "platforms": [
+        { "name": "麦当劳", "offer": "周一麦麦省 · 会员领券", "verified": true, "checkedAt": "2026-12-09", "sourceLabel": "麦当劳中国 · 最新优惠", "sourceUrl": "https://www.mcdonalds.com.cn/page/latest-benefits", "note": "中国内地会员每周一登录麦当劳官方 App 领多款券，可在 App 下单到店取餐或麦乐送。每张券的价格、门店和到期日以券面为准。" },
+        { "name": "喜茶", "offer": "免费配送", "verified": null, "checkedAt": "2026-12-09", "note": "尚未找到当期周一免配送费的官方条款。适用城市、起送金额和减免上限待核。" },
+        { "name": "罗森", "offer": "满15元减5元", "verified": null, "checkedAt": "2026-12-09", "note": "原片写作“罗森15-5”。未取得对应地区的当期活动规则，支付渠道、参与门店和适用商品待核。" },
+        { "name": "益禾堂", "offer": "会员日", "verified": null, "checkedAt": "2026-12-09", "note": "原片未说明会员日权益，尚未找到对应本周的官方公告。" },
+        { "name": "1点点", "offer": "会员日", "verified": null, "checkedAt": "2026-12-09", "sourceLabel": "品牌公告栏目", "sourceUrl": "https://www.alittle-tea.com/latestnews/", "note": "查阅了品牌公告栏目，尚未找到覆盖本周一的会员日规则。" }
+      ]
+    },
+    {
+      "day": "周二",
+      "platforms": [
+        { "name": "塔斯汀", "offer": "会员日", "verified": null, "checkedAt": "2026-12-09", "note": "尚未找到覆盖本周二的官方会员日条款，适用套餐和领取资格待核。" },
+        { "name": "罗森", "offer": "满20元减4元", "verified": null, "checkedAt": "2026-12-09", "note": "原片写作“罗森20-4”。未取得对应地区及支付渠道的当期细则。" },
+        { "name": "阿嬷手作", "offer": "免配送费", "verified": null, "checkedAt": "2026-12-09", "note": "尚未取得本周二的官方配送条款，起送门槛和参与城市待核。" },
+        { "name": "喜茶", "offer": "免费小料", "verified": null, "checkedAt": "2026-12-09", "note": "尚未取得当期官方券规，免费小料种类及领取条件待核。" },
+        { "name": "CoCo都可", "offer": "免费小料", "verified": null, "checkedAt": "2026-12-09", "note": "尚未找到本周二的品牌加料规则，适用饮品和门店待核。" },
+        { "name": "达美乐", "offer": "自提7折，外卖8折", "verified": null, "checkedAt": "2026-12-09", "note": "已查官方订餐入口，尚未找到同时列明这两档折扣的当期条款。适用比萨、城市及外送范围待核。" }
+      ]
+    },
+    {
+      "day": "周三",
+      "platforms": [
+        { "name": "正新鸡排", "offer": "9.9元三个", "verified": null, "checkedAt": "2026-12-09", "note": "原片只说“三个”，没有指明品名。尚未找到当期官方活动细则。" },
+        { "name": "霸王茶姬", "offer": "免配送费，堂食8.5折", "verified": null, "checkedAt": "2026-12-09", "note": "原片连续提及两项优惠，尚未取得当期配送券及堂食折扣条款。" },
+        { "name": "茶百道", "offer": "中杯免费升大杯", "verified": null, "checkedAt": "2026-12-09", "note": "尚未找到本周三的官方升杯规则，适用饮品、领券渠道和门店待核。" },
+        { "name": "海底捞", "offer": "周三会员日送一个菜", "verified": null, "checkedAt": "2026-12-09", "note": "尚未取得本周三赠菜的官方条款，菜名、会员等级和参与门店待核。" },
+        { "name": "必胜客", "offer": "尖叫星期三 · “牛排披萨还买一送一”", "verified": null, "checkedAt": "2026-12-09", "note": "后半句照录原字幕。原片没有列出具体菜品或搭配，本周三的买赠条款也待核。" }
+      ]
+    },
+    {
+      "day": "周四",
+      "platforms": [
+        { "name": "肯德基", "offer": "疯狂星期四", "verified": null, "checkedAt": "2026-12-09", "note": "原片只报了活动名。截至12月9日，尚未取得12月10日的官方菜单、价格和参与门店。" },
+        { "name": "茶百道", "offer": "全场8.8折", "verified": null, "checkedAt": "2026-12-09", "note": "尚未取得支持本周四“全场”范围的官方折扣条款。" },
+        { "name": "老乡鸡", "offer": "送鸡腿", "verified": null, "checkedAt": "2026-12-09", "note": "尚未取得本周四的官方公告，鸡腿品项、领取门槛和参与门店待核。" }
+      ]
+    },
+    {
+      "day": "周五",
+      "platforms": [
+        { "name": "华莱士", "offer": "买一送一", "verified": null, "checkedAt": "2026-12-09", "note": "原片未写商品名。尚未取得本周五买赠品项、下单渠道和门店的官方规则。" },
+        { "name": "饿了么", "offer": "抢券5折", "verified": null, "checkedAt": "2026-12-09", "note": "尚未取得对应本周五的官方券规，领取入口、城市、起用门槛和封顶金额待核。" }
+      ]
+    },
+    { "day": "周六", "platforms": [] }
+  ],
+  "closingNote": "“周六是公司会员日，上5送一。”视频用多上一天班收尾。",
+  "verifiedCount": 1,
+  "totalCount": 21,
+  "summary": "2026年12月9日核对。按同一天同一品牌计一条。官方已核表示所列活动有品牌公开依据，视频提及的其他优惠仍待当期规则确认。"
+}
